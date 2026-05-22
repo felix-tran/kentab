@@ -1,0 +1,19 @@
+replicaCount: 3
+
+image:
+  repository: node-hostname
+  tag: "v1.0.5"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+  targetPort: 3000
+
+resources:
+  limits:
+    cpu: "50m"
+    memory: "128Mi"
+  requests:
+    cpu: "5m"
+    memory: "64Mi"
